@@ -165,7 +165,6 @@
 <footer>
   <div>© MovieHub BD</div>
   <div data-en="New movies are added regularly. Stay tuned." data-bn="নিয়মিত নতুন মুভি যোগ হয়। সাথে থাকো।">New movies are added regularly. Stay tuned.</div>
-  <button id="adminBtn" type="button">Admin</button>
 </footer>
 
 <div id="admin">
@@ -317,7 +316,11 @@ function drawAdminList(){
 function delAdmin(i){const list=adminMovies();list.splice(i,1);saveAdmin(list);}
 const adminEl=document.getElementById("admin");
 function openAdmin(){adminEl.classList.add("open");drawAdminList();}
-document.getElementById("adminBtn").onclick=openAdmin;
+let logoTaps=0,logoTimer=null;
+document.querySelector(".logo").addEventListener("click",()=>{
+  logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1600);
+  if(logoTaps>=5){logoTaps=0;openAdmin();}
+});
 if(new URLSearchParams(location.search).has("admin"))openAdmin();
 document.getElementById("aClose").onclick=()=>adminEl.classList.remove("open");
 adminEl.addEventListener("click",e=>{if(e.target===adminEl)adminEl.classList.remove("open");});
