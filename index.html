@@ -99,6 +99,18 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes load{to{width:100%}}
   @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important}}
+  #adminBtn{position:fixed;right:16px;bottom:16px;z-index:95;background:rgba(20,20,29,.92);color:#e8b33c;border:1px solid #3a3a4d;border-radius:22px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  #admin{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:26px 16px}
+  #admin.open{display:flex}
+  .admin-box{background:var(--panel);border:1px solid #2b2b3a;border-radius:16px;max-width:520px;width:100%;padding:28px}
+  .admin-box h3{font-size:23px;margin-bottom:6px}
+  .admin-box p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .admin-box label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#cfcfda}
+  .admin-box input,.admin-box select{width:100%;background:#0e0e16;border:1px solid #333344;color:var(--text);border-radius:9px;padding:12px 14px;font-size:15px;outline:none}
+  .admin-box .rowbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .admin-list{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1c1c27;font-size:14px}
+  .admin-item button{background:rgba(229,9,20,.16);color:#ff6b72;border:0;border-radius:7px;padding:7px 12px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -153,7 +165,35 @@
 <footer>
   <div>© MovieHub BD</div>
   <div data-en="New movies are added regularly. Stay tuned." data-bn="নিয়মিত নতুন মুভি যোগ হয়। সাথে থাকো।">New movies are added regularly. Stay tuned.</div>
+  <button id="adminBtn" type="button">Admin</button>
 </footer>
+
+<div id="admin">
+  <div class="admin-box">
+    <h3>Admin — Add Movie</h3>
+    <p>শুধু তুমি দেখতে পাবে। মুভি যোগ করলে poster-এ tap করলেই visitor download link-এ যাবে।</p>
+    <label>Movie / File Name</label>
+    <input id="aTitle" type="text" placeholder="Movie name">
+    <label>Release Date</label>
+    <input id="aDate" type="date">
+    <label>Category</label>
+    <select id="aCat">
+      <option>Now Playing</option><option>Upcoming</option><option>Top Rated</option>
+      <option>Bollywood</option><option>Hollywood</option><option>Bangla</option>
+      <option>Comedy</option><option>Horror</option><option>Action</option>
+    </select>
+    <label>Poster Link</label>
+    <input id="aPoster" type="url" placeholder="https://... poster image link">
+    <label>Google Drive Download Link</label>
+    <input id="aDrive" type="url" placeholder="https://drive.google.com/...">
+    <div class="rowbtns">
+      <button class="btn btn-play" id="aAdd" type="button">➕ Add Movie</button>
+      <button class="btn btn-ghost" id="aExport" type="button">Copy List</button>
+      <button class="btn btn-ghost" id="aClose" type="button">Close</button>
+    </div>
+    <div class="admin-list" id="aList"></div>
+  </div>
+</div>
 
 <div class="gate" id="gate">
   <div class="gate-box">
@@ -185,14 +225,15 @@ const SECTIONS = [
 let lang = "en", query = "";
 
 function card(m){
+  const dl=m.download||m.watch||"#";
   return `<article class="card">
-    <div class="poster">
+    <a href="${dl}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="poster">
       ${m.rating?`<span class="badge">★ ${m.rating}</span>`:""}
       ${m.poster?`<img src="${m.poster}" alt="${m.title}">`:`<div class="star">★</div><div>${m.title}</div>`}
-    </div>
+    </div></a>
     <div class="meta">
       <div class="title">${m.title}</div>
-      <div class="sub">${m.duration?`<span>${m.duration}</span>`:""}${m.genre?`<span>${m.genre}</span>`:""}</div>
+      <div class="sub">${m.date?`<span>${m.date}</span>`:""}${m.duration?`<span>${m.duration}</span>`:""}${m.genre?`<span>${m.genre}</span>`:""}</div>
       <div class="actions">
         ${m.watch?`<a class="a-play" href="${m.watch}" target="_blank" rel="noopener">▶ Play</a>`:""}
         ${m.download?`<a class="a-dl" href="${m.download}" target="_blank" rel="noopener">⬇ Download</a>`:""}
@@ -206,7 +247,7 @@ function placeholder(cat){
 }
 function render(){
   document.getElementById("rows").innerHTML = SECTIONS.map(([id,en,bn])=>{
-    const items = MOVIES.filter(m=>m.category===en && m.title.toLowerCase().includes(query));
+    const items = MOVIES.concat(adminMovies()).filter(m=>m.category===en && m.title.toLowerCase().includes(query));
     if(query && !items.length) return "";
     return `<section id="${id}">
       <div class="sec-head"><h2>${lang==="bn"?bn:en}</h2><a href="#${id}">${lang==="bn"?"সব দেখো":"View all"}</a></div>
@@ -266,6 +307,35 @@ render();
     ctx.globalAlpha=1;requestAnimationFrame(tick);
   })(0);
 })();
+// Admin panel (hidden): open via footer Admin button or ?admin in the URL
+function adminMovies(){try{return JSON.parse(localStorage.getItem("moviehub_admin_movies")||"[]")}catch(e){return[]}}
+function saveAdmin(list){localStorage.setItem("moviehub_admin_movies",JSON.stringify(list));render();drawAdminList();}
+function drawAdminList(){
+  const list=adminMovies();
+  document.getElementById("aList").innerHTML=list.length?list.map((m,i)=>`<div class="admin-item"><span>${m.title} <small style="color:var(--muted)">${m.category}${m.date?" · "+m.date:""}</small></span><button type="button" onclick="delAdmin(${i})">Delete</button></div>`).join(""):'<p style="color:var(--muted);font-size:13.5px">No movies added yet.</p>';
+}
+function delAdmin(i){const list=adminMovies();list.splice(i,1);saveAdmin(list);}
+const adminEl=document.getElementById("admin");
+function openAdmin(){adminEl.classList.add("open");drawAdminList();}
+document.getElementById("adminBtn").onclick=openAdmin;
+if(new URLSearchParams(location.search).has("admin"))openAdmin();
+document.getElementById("aClose").onclick=()=>adminEl.classList.remove("open");
+adminEl.addEventListener("click",e=>{if(e.target===adminEl)adminEl.classList.remove("open");});
+document.getElementById("aAdd").onclick=()=>{
+  const title=document.getElementById("aTitle").value.trim();
+  const drive=document.getElementById("aDrive").value.trim();
+  if(!title||!drive){alert("Movie name and Drive download link are required.");return;}
+  const list=adminMovies();
+  list.unshift({title:title,date:document.getElementById("aDate").value,category:document.getElementById("aCat").value,poster:document.getElementById("aPoster").value.trim(),download:drive});
+  saveAdmin(list);
+  document.getElementById("aTitle").value="";document.getElementById("aPoster").value="";document.getElementById("aDrive").value="";
+  alert("Movie added: "+title);
+};
+document.getElementById("aExport").onclick=async()=>{
+  const txt=JSON.stringify(adminMovies(),null,2);
+  try{await navigator.clipboard.writeText(txt);alert("Movie list copied. Send it to Muse to publish for all visitors.");}
+  catch(e){prompt("Copy this list:",txt);}
+};
 </script>
 </body>
 </html>
