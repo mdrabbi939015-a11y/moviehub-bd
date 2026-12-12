@@ -45,7 +45,7 @@
     radial-gradient(850px 620px at 8% 92%,rgba(229,9,20,.28),transparent 60%),
     linear-gradient(180deg,#1a1a28,#0a0a0f)}
   .hero .kicker{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:14px}
-  .hero h1{font-size:clamp(40px,7vw,78px);line-height:1.04;max-width:840px}
+  .hero h1{font-size:clamp(26px,4.6vw,46px);line-height:1.18;max-width:min(680px,92vw);overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hero h1 em{color:var(--gold);font-style:normal}
   .hero p{margin:18px 0 28px;color:#cfcfda;font-size:clamp(16px,2.2vw,20px);max-width:640px}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
@@ -68,7 +68,7 @@
   .poster .star{font-size:36px;color:var(--gold)}
   .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:var(--gold);font-size:12px;font-weight:800;border-radius:6px;padding:3px 7px;z-index:2}
   .meta{padding:11px 12px 13px}
-  .meta .title{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta .title{font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
   .meta .sub{color:var(--muted);font-size:12.5px;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
   .meta .actions{display:flex;gap:8px;margin-top:10px}
   .meta .actions a{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:800;border-radius:7px;padding:8px 0}
@@ -116,7 +116,7 @@
   .detail-box{background:var(--panel);border:1px solid #2b2b3a;border-radius:18px;max-width:760px;width:100%;overflow:hidden;display:flex;gap:0;max-height:92vh}
   .detail-box img{width:270px;object-fit:cover;background:#222233}
   .detail-info{padding:30px;overflow:auto}
-  .detail-info h3{font-size:32px;line-height:1.15;margin-bottom:12px}
+  .detail-info h3{font-size:clamp(20px,3.4vw,27px);line-height:1.25;margin-bottom:12px;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .detail-info .sub{color:var(--muted);margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
   .detail-close{position:absolute}
   @media(max-width:640px){.detail-box{flex-direction:column}.detail-box img{width:100%;height:300px}}
