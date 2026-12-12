@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MovieHub BD — Watch Movies Online</title>
+<meta name="description" content="MovieHub BD — Bollywood, Hollywood and Bangla movies. Watch and download in HD.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0b0b10;--panel:#14141c;--gold:#e8b33c;--red:#e50914;--text:#f5f5f7;--muted:#a7a7b3}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:28px;padding:16px 4vw;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent)}
+  .logo{font-size:28px;font-weight:900;letter-spacing:.5px}
+  .logo span{color:var(--red)}
+  .logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:700}
+  nav{display:flex;gap:20px;flex-wrap:wrap}
+  nav a{color:var(--text);text-decoration:none;font-size:15px;opacity:.9}
+  nav a:hover{opacity:1;color:var(--gold)}
+  .spacer{flex:1}
+  .lang{background:transparent;border:1px solid #444;color:var(--text);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 4vw 70px;background:
+    radial-gradient(900px 500px at 80% 10%,rgba(232,179,60,.22),transparent 60%),
+    radial-gradient(800px 600px at 10% 90%,rgba(229,9,20,.25),transparent 60%),
+    linear-gradient(180deg,#191924,#0b0b10)}
+  .hero h1{font-size:clamp(38px,7vw,76px);line-height:1.05;max-width:820px}
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero p{margin:18px 0 28px;color:var(--muted);font-size:clamp(16px,2.2vw,20px);max-width:620px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{border:0;border-radius:8px;padding:14px 30px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-play{background:var(--red);color:#fff}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff}
+  section{padding:44px 4vw}
+  section h2{font-size:26px;margin-bottom:18px}
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid #23232f;border-radius:12px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:16px}
+  .card .star{font-size:34px;color:var(--gold)}
+  .empty{color:var(--muted);font-size:16px}
+  footer{padding:40px 4vw;border-top:1px solid #1e1e28;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .gate{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .gate.open{display:flex}
+  .gate-box{background:var(--panel);border:1px solid #2a2a38;border-radius:16px;max-width:420px;padding:34px;text-align:center}
+  .gate-box h3{font-size:24px;margin-bottom:12px}
+  .gate-box p{color:var(--muted);margin-bottom:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Movie<span>Hub</span> BD<small>FEEL THE ENTERTAINMENT</small></div>
+  <nav>
+    <a href="#home" data-en="Home" data-bn="হোম">Home</a>
+    <a href="#bollywood">Bollywood</a>
+    <a href="#hollywood">Hollywood</a>
+    <a href="#bangla" data-en="Bangla" data-bn="বাংলা">Bangla</a>
+    <a href="#adult" id="adultLink">18+</a>
+  </nav>
+  <div class="spacer"></div>
+  <button class="lang" id="langBtn">বাংলা</button>
+</header>
+
+<main id="home" class="hero">
+  <h1 data-en="Your movies. Your screen. <em>Anytime.</em>" data-bn="তোমার মুভি। তোমার স্ক্রিন। <em>যেকোনো সময়।</em>">Your movies. Your screen. <em>Anytime.</em></h1>
+  <p data-en="Bollywood, Hollywood and Bangla movies in one place. Watch online or download in HD — free." data-bn="বলিউড, হলিউড আর বাংলা মুভি এক জায়গায়। অনলাইনে দেখো বা HD-তে ডাউনলোড করো — ফ্রি।">Bollywood, Hollywood and Bangla movies in one place. Watch online or download in HD — free.</p>
+  <div class="btns">
+    <a class="btn btn-play" href="#bollywood" data-en="▶ Watch Now" data-bn="▶ এখন দেখো">▶ Watch Now</a>
+    <a class="btn btn-ghost" href="#bangla" data-en="Browse Movies" data-bn="মুভি দেখো">Browse Movies</a>
+  </div>
+</main>
+
+<section id="bollywood"><h2>Bollywood</h2><div class="row" data-cat="Bollywood"></div></section>
+<section id="hollywood"><h2>Hollywood</h2><div class="row" data-cat="Hollywood"></div></section>
+<section id="bangla"><h2 data-en="Bangla Movies" data-bn="বাংলা মুভি">Bangla Movies</h2><div class="row" data-cat="Bangla"></div></section>
+<section id="adult"><h2>18+</h2><p class="empty" data-en="Age-restricted section. Verify your age to continue." data-bn="বয়স-সীমাবদ্ধ বিভাগ। এগিয়ে যেতে বয়স যাচাই করো।">Age-restricted section. Verify your age to continue.</p></section>
+
+<footer>
+  <div>© MovieHub BD</div>
+  <div data-en="New movies are added regularly. Stay tuned." data-bn="নিয়মিত নতুন মুভি যোগ হয়। সাথে থাকো।">New movies are added regularly. Stay tuned.</div>
+</footer>
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <h3 data-en="Are you 18 or older?" data-bn="তোমার বয়স কি ১৮ বা তার বেশি?">Are you 18 or older?</h3>
+    <p data-en="This section is for adults only." data-bn="এই বিভাগ শুধু প্রাপ্তবয়স্কদের জন্য।">This section is for adults only.</p>
+    <div class="btns" style="justify-content:center">
+      <button class="btn btn-play" id="gateYes" data-en="Yes, I am 18+" data-bn="হ্যাঁ, আমি ১৮+">Yes, I am 18+</button>
+      <button class="btn btn-ghost" id="gateNo" data-en="No" data-bn="না">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Movie catalog: permanent titles are added here by the site owner.
+// Each entry: {title, category, poster, watch, download}
+const MOVIES = [];
+
+let lang = "en";
+function render(){
+  document.querySelectorAll(".row").forEach(row=>{
+    const cat = row.dataset.cat;
+    const items = MOVIES.filter(m=>m.category===cat);
+    row.innerHTML = items.length ? items.map(m=>`
+      <div class="card">
+        ${m.poster?`<img src="${m.poster}" alt="${m.title}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`:`<div class="star">★</div><div>${m.title}</div>`}
+        <div style="display:flex;gap:8px">
+          ${m.watch?`<a class="btn btn-play" style="padding:8px 16px;font-size:14px" href="${m.watch}" target="_blank" rel="noopener">▶ Play</a>`:""}
+          ${m.download?`<a class="btn btn-ghost" style="padding:8px 16px;font-size:14px" href="${m.download}" target="_blank" rel="noopener">⬇</a>`:""}
+        </div>
+      </div>`).join("")
+    : `<div class="card"><div class="star">★</div><div>${lang==="bn"?"শীঘ্রই আসছে":"Coming Soon"}</div><div style="font-size:13px">${cat}</div></div>`;
+  });
+}
+document.getElementById("langBtn").onclick = ()=>{
+  lang = lang==="en" ? "bn" : "en";
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = lang==="en" ? "বাংলা" : "English";
+  document.querySelectorAll("[data-en]").forEach(el=>{ el.innerHTML = el.dataset[lang]; });
+  render();
+};
+const gate = document.getElementById("gate");
+document.getElementById("adultLink").onclick = e=>{ e.preventDefault(); gate.classList.add("open"); };
+document.getElementById("gateYes").onclick = ()=>{ gate.classList.remove("open"); document.getElementById("adult").scrollIntoView({behavior:"smooth"}); };
+document.getElementById("gateNo").onclick = ()=>{ gate.classList.remove("open"); };
+render();
+</script>
+</body>
+</html>
